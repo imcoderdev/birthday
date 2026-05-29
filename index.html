@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hey aarti</title>
+  
+  <!-- SEO and Premium Meta Tags -->
+  <meta name="description" content="a playful story scroll birthday card for aarti.">
+  <meta name="robots" content="noindex, nofollow">
+  
+  <style>
+    /* ----------------------------------------------------
+       DESIGN SYSTEM & NEO-BRUTALISM PASTEL VARIABLES
+       ---------------------------------------------------- */
+    :root {
+      --bg-slate: #2d2438;      /* Deep Eggplant for text and borders */
+      --accent-rose: #fca1c1;    /* Soft pink bubble/balloon */
+      --accent-gold: #fae39b;    /* Pastel gold accent */
+      --accent-lavender: #cbd1fc;/* Soft dreamy blue-lavender */
+      --bg-cream: #fffdf9;       /* Creamy light backdrop */
+      --font-stack: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Reset and Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--bg-slate);
+      font-family: var(--font-stack);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ----------------------------------------------------
+       SCROLL CONTAINER & SNAP LAYOUT
+       ---------------------------------------------------- */
+    .scroll-container {
+      height: 100vh;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .slide {
+      height: 100vh;
+      width: 100vw;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      padding: 1.5rem;
+      overflow: hidden;
+      transition: background-color 1s ease;
+    }
+
+    /* Individual pastel slide backgrounds */
+    #slide-1 { background-image: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%); }
+    #slide-2 { background-image: linear-gradient(135deg, #f1ecf6 0%, #e6e2f3 100%); }
+    #slide-3 { background-image: linear-gradient(135deg, #fffdf9 0%, #faf0e6 100%); }
+    #slide-4 { background-image: linear-gradient(135deg, #fff0f5 0%, #f1ecf6 100%); }
+    #slide-5 { background-image: linear-gradient(135deg, #fffdf9 0%, #fff0f5 100%); }
+    #slide-6 { background-image: linear-gradient(135deg, #f1ecf6 0%, #fffdf9 100%); }
+    #slide-7 { background-image: linear-gradient(135deg, #ffe4e1 0%, #fffdf9 100%); }
+
+    /* ----------------------------------------------------
+       PROGRESS BAR
+       ---------------------------------------------------- */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background-color: var(--accent-rose);
+      border-bottom: 1.5px solid var(--bg-slate);
+      z-index: 100;
+      transition: width 0.1s ease-out;
+    }
+
+    /* ----------------------------------------------------
+       FLOATING BACKGROUND SHAPES
+       ---------------------------------------------------- */
+    .floating-shapes {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .shape {
+      position: absolute;
+      opacity: 0.65;
+      animation: float-around 8s ease-in-out infinite;
+    }
+
+    .shape-1 { top: 12%; left: 8%; animation-duration: 9s; }
+    .shape-2 { bottom: 18%; right: 10%; animation-duration: 7.5s; animation-delay: 1s; }
+    .shape-3 { top: 22%; right: 12%; animation-duration: 11s; animation-delay: 2s; }
+    .shape-4 { bottom: 14%; left: 12%; animation-duration: 8.5s; animation-delay: 0.5s; }
+
+    @keyframes float-around {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      50% { transform: translateY(-12px) rotate(6deg) scale(1.04); }
+    }
+
+    /* ----------------------------------------------------
+       NEO-BRUTALISM CARD DESIGN
+       ---------------------------------------------------- */
+    .brutal-card {
+      background-color: var(--bg-cream);
+      border: 2.5px solid var(--bg-slate);
+      border-radius: 16px;
+      padding: 1.6rem;
+      width: 100%;
+      max-width: 320px;
+      box-shadow: 4px 4px 0px var(--bg-slate);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                  box-shadow 0.3s ease;
+      z-index: 2;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .brutal-card {
+        max-width: 500px;
+        padding: 2.2rem;
+        box-shadow: 6px 6px 0px var(--bg-slate);
+      }
+    }
+
+    .brutal-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--bg-slate);
+    }
+
+    @media (min-width: 768px) {
+      .brutal-card:hover {
+        box-shadow: 8px 8px 0px var(--bg-slate);
+      }
+    }
+
+    .tilt-left { transform: rotate(-1.5deg); }
+    .tilt-right { transform: rotate(1.5deg); }
+
+    /* Typography inside cards */
+    h1, h2, p {
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: 1.1rem;
+    }
+
+    @media (min-width: 768px) {
+      p {
+        font-size: 1.35rem;
+      }
+    }
+
+    .muted-small {
+      font-size: 0.9rem !important;
+      color: #665577;
+    }
+
+    @media (min-width: 768px) {
+      .muted-small {
+        font-size: 1.05rem !important;
+      }
+    }
+
+    .italic {
+      font-style: italic;
+    }
+
+    .gap {
+      height: 1.2rem;
+    }
+
+    /* ----------------------------------------------------
+       STAGGERED BOUNCY FADE-IN
+       ---------------------------------------------------- */
+    .content-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      z-index: 2;
+    }
+
+    .fade-in-item {
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+      transition: opacity 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                  transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .visible .fade-in-item {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .delay-1 { transition-delay: 250ms; }
+    .delay-2 { transition-delay: 500ms; }
+    .delay-3 { transition-delay: 750ms; }
+    .delay-4 { transition-delay: 1000ms; }
+    .delay-8 { transition-delay: 2000ms; }
+
+    /* ----------------------------------------------------
+       SLIDE 1 SPECIFIC STYLES
+       ---------------------------------------------------- */
+    .typewriter-container {
+      text-align: left;
+      max-width: 280px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 768px) {
+      .typewriter-container {
+        max-width: 440px;
+      }
+    }
+
+    .tw-line {
+      min-height: 1.5em;
+      margin-bottom: 0.6rem;
+      font-size: 1.4rem;
+      position: relative;
+      display: block;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .tw-line {
+        font-size: 2.1rem;
+      }
+    }
+
+    .tw-line.muted-small {
+      font-size: 0.95rem;
+      color: #665577;
+    }
+
+    @media (min-width: 768px) {
+      .tw-line.muted-small {
+        font-size: 1.2rem;
+      }
+    }
+
+    .tw-line.typing::after {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 1.1em;
+      background-color: var(--accent-rose);
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 0.8s step-end infinite;
+    }
+
+    @keyframes blink {
+      from, to { background-color: transparent }
+      50% { background-color: var(--accent-rose) }
+    }
+
+    #start-btn {
+      margin-top: 1.8rem;
+      padding: 0.6rem 1.4rem;
+      font-size: 0.95rem;
+      font-family: var(--font-stack);
+      font-weight: 500;
+      background-color: var(--accent-rose);
+      color: var(--bg-slate);
+      border: 2px solid var(--bg-slate);
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--bg-slate);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                  transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                  background-color 0.2s ease,
+                  box-shadow 0.2s ease;
+      align-self: flex-start;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #start-btn.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #start-btn:hover {
+      background-color: #fca9c9;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--bg-slate);
+    }
+
+    #start-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0px var(--bg-slate);
+    }
+
+    /* ----------------------------------------------------
+       SCROLL INDICATOR (CHEVRON)
+       ---------------------------------------------------- */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce 2s infinite;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1s ease;
+      transition-delay: 1.2s;
+      z-index: 2;
+    }
+
+    .visible .scroll-indicator {
+      opacity: 0.8;
+    }
+
+    .chevron {
+      display: block;
+      width: 24px;
+      height: 24px;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-6px); }
+      60% { transform: translateX(-50%) translateY(-3px); }
+    }
+
+    /* ----------------------------------------------------
+       SLIDE 2: POLAROID MEMORY
+       ---------------------------------------------------- */
+    .polaroid-container {
+      background-color: white;
+      border: 2px solid var(--bg-slate);
+      padding: 1rem 1rem 1.6rem 1rem;
+      border-radius: 6px;
+      box-shadow: 4px 4px 0px var(--bg-slate);
+      max-width: 260px;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .polaroid-container {
+        max-width: 320px;
+        padding: 1.2rem 1.2rem 2.2rem 1.2rem;
+      }
+    }
+
+    .polaroid-caption {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      text-align: center;
+      margin-top: 10px;
+      color: #554466;
+    }
+
+    @media (min-width: 768px) {
+      .polaroid-caption {
+        font-size: 1.15rem;
+      }
+    }
+
+    /* ----------------------------------------------------
+       SLIDE 3: HANDDRAWN DECORATIVE STROKE
+       ---------------------------------------------------- */
+    .handdrawn-line path {
+      stroke-dasharray: 130;
+      stroke-dashoffset: 130;
+      transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      transition-delay: 1.2s;
+    }
+
+    .visible .handdrawn-line path {
+      stroke-dashoffset: 0;
+    }
+
+    /* ----------------------------------------------------
+       SLIDE 4: MESSAGE CHAT BUBBLES
+       ---------------------------------------------------- */
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 290px;
+      gap: 0.8rem;
+      z-index: 2;
+    }
+
+    @media (min-width: 768px) {
+      .chat-container {
+        max-width: 480px;
+        gap: 1.2rem;
+      }
+    }
+
+    .chat-bubble {
+      border: 2px solid var(--bg-slate);
+      border-radius: 18px;
+      padding: 0.8rem 1.1rem;
+      font-size: 0.95rem;
+      max-width: 85%;
+      box-shadow: 3px 3px 0px var(--bg-slate);
+      position: relative;
+      opacity: 0;
+      transform: scale(0.9) translateY(12px);
+      transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                  transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @media (min-width: 768px) {
+      .chat-bubble {
+        font-size: 1.25rem;
+        padding: 1.1rem 1.4rem;
+      }
+    }
+
+    .visible .chat-bubble {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .chat-bubble.left {
+      align-self: flex-start;
+      background-color: #f1ecf6;
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-bubble.right {
+      align-self: flex-end;
+      background-color: var(--accent-rose);
+      border-bottom-right-radius: 4px;
+      color: var(--bg-slate);
+    }
+
+    .chat-delay-1 { transition-delay: 200ms; }
+    .chat-delay-2 { transition-delay: 900ms; }
+    .chat-delay-3 { transition-delay: 1600ms; }
+    .chat-delay-4 { transition-delay: 2400ms; }
+
+    /* ----------------------------------------------------
+       SLIDE 5 & 6: CONFETTI EXPLOSIVE ENVELOPE
+       ---------------------------------------------------- */
+    #confetti-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #slide-6-initial {
+      transition: opacity 0.5s ease;
+      opacity: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #slide-6-revealed {
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+      transition: opacity 1s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                  transform 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #slide-6-revealed.visible-revealed {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                  transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #slide-6-revealed.visible-revealed .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gift-box-trigger {
+      margin-top: 1.5rem;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      animation: gentle-throb 1.8s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+
+    .gift-box-trigger:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes gentle-throb {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    #envelope-svg {
+      filter: drop-shadow(2px 2px 0px var(--bg-slate));
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    #envelope-seal {
+      transition: transform 0.4s ease;
+    }
+
+    /* ----------------------------------------------------
+       SLIDE 6: CHROMATIC ABERRATION FLASH
+       ---------------------------------------------------- */
+    .dreamy-glitch {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--bg-slate);
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  font-family 0.4s ease;
+      display: inline-block;
+      margin-top: 0.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .dreamy-glitch {
+        font-size: 2.5rem;
+      }
+    }
+
+    .dreamy-glitch.glitching {
+      animation: soft-wiggle 0.2s infinite;
+      text-shadow: -2.5px -1.5px 0px var(--accent-rose), 
+                   2.5px 1.5px 0px var(--accent-gold);
+    }
+
+    .dreamy-glitch.glitch-final {
+      transform: scale(1.08);
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      color: #9c27b0;
+    }
+
+    @keyframes soft-wiggle {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-1.5px, 0.5px) rotate(-0.5deg); }
+      50% { transform: translate(1px, -0.5px) rotate(0.5deg); }
+      75% { transform: translate(-0.5px, -1px) rotate(0deg); }
+    }
+
+    /* ----------------------------------------------------
+       SLIDE 7: SPARKLY CELEBRATION SHOWERS
+       ---------------------------------------------------- */
+    #celebration-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .timestamp {
+      position: absolute;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      font-size: 0.72rem;
+      color: #665577;
+      opacity: 0.25;
+      user-select: none;
+      font-family: var(--font-stack);
+      letter-spacing: 0.05em;
+      z-index: 2;
+    }
+
+    .final-title {
+      font-size: 1.6rem;
+      font-weight: 500;
+    }
+    @media (min-width: 768px) {
+      .final-title {
+        font-size: 2.3rem;
+      }
+    }
+
+    /* ----------------------------------------------------
+       ACCESSIBILITY (REDUCED MOTION OVERRIDES)
+       ---------------------------------------------------- */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+      }
+      
+      .scroll-container {
+        scroll-behavior: auto !important;
+      }
+      
+      .shape {
+        animation: none !important;
+      }
+
+      .scroll-indicator {
+        animation: none !important;
+      }
+
+      .gift-box-trigger {
+        animation: none !important;
+      }
+
+      .dreamy-glitch.glitching {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dynamic Progress Bar -->
+  <div id="progress-bar"></div>
+
+  <!-- Full-screen snapping content container -->
+  <div class="scroll-container">
+
+    <!-- SLIDE 1: Hook -->
+    <section class="slide" id="slide-1">
+      <div class="floating-shapes">
+        <!-- Sparkling SVG -->
+        <svg class="shape sparkle shape-1" viewBox="0 0 24 24" width="30" height="30">
+          <path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="var(--accent-gold)" stroke="var(--bg-slate)" stroke-width="1.8"/>
+        </svg>
+        <!-- Heart SVG -->
+        <svg class="shape heart shape-2" viewBox="0 0 24 24" width="24" height="24">
+          <path d="M12 21.35 l-1.45-1.32 C5.4 15.36 2 12.28 2 8.5 C2 5.42 4.42 3 7.5 3 c1.74 0 3.41 0.81 4.5 2.09 C13.09 3.81 14.76 3 16.5 3 C19.58 3 22 5.42 22 8.5 c0 3.78-3.4 6.86-8.55 11.54 Z" fill="var(--accent-rose)" stroke="var(--bg-slate)" stroke-width="1.8"/>
+        </svg>
+        <!-- Cloud SVG -->
+        <svg class="shape cloud shape-3" viewBox="0 0 24 24" width="36" height="36">
+          <path d="M19.36 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.64-4.96z" fill="#fff" stroke="var(--bg-slate)" stroke-width="1.8"/>
+        </svg>
+      </div>
+
+      <div class="typewriter-container" style="z-index: 2;">
+        <h1 id="tw-line-1" class="tw-line"></h1>
+        <h1 id="tw-line-2" class="tw-line"></h1>
+        <p id="tw-line-3" class="tw-line muted-small"></p>
+        
+        <button id="start-btn">(just scroll) &darr;</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Origin -->
+    <section class="slide" id="slide-2">
+      <div class="floating-shapes">
+        <svg class="shape sparkle shape-4" viewBox="0 0 24 24" width="24" height="24">
+          <path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="var(--accent-lavender)" stroke="var(--bg-slate)" stroke-width="1.8"/>
+        </svg>
+      </div>
+
+      <div class="content-container text-center">
+        <!-- Cute Handdrawn Polaroid Photo Frame -->
+        <div class="polaroid-container tilt-left fade-in-item">
+          <svg viewBox="0 0 200 135" width="100%" height="135" style="margin-bottom: 2px;">
+            <!-- Sun -->
+            <circle cx="172" cy="26" r="8" fill="none" stroke="var(--bg-slate)" stroke-width="2" stroke-dasharray="2.5 1.5" />
+            <!-- Ground -->
+            <path d="M10 115 Q100 100 190 115" fill="none" stroke="var(--bg-slate)" stroke-width="2" />
+            <!-- Buddy -->
+            <circle cx="68" cy="74" r="7" fill="none" stroke="var(--bg-slate)" stroke-width="2" />
+            <path d="M68 81 v18 M68 87 l-10 -3 M68 87 l10 3 M68 99 l-6 11 M68 99 l6 11" fill="none" stroke="var(--bg-slate)" stroke-width="2" stroke-linecap="round" />
+            <!-- Aarti -->
+            <circle cx="106" cy="72" r="7" fill="none" stroke="var(--bg-slate)" stroke-width="2" />
+            <path d="M100 70 q6-8 12 0" fill="none" stroke="var(--bg-slate)" stroke-width="2" />
+            <path d="M106 79 v18 M106 85 l-10 4 M106 85 l13 -7 M106 97 l-6 13 M106 97 l6 13" fill="none" stroke="var(--bg-slate)" stroke-width="2" stroke-linecap="round" />
+            <!-- Balloon -->
+            <path d="M119 78 Q132 60 144 42" fill="none" stroke="var(--bg-slate)" stroke-width="1.5" stroke-dasharray="2 2" />
+            <ellipse cx="144" cy="30" rx="9" ry="11" fill="var(--accent-rose)" stroke="var(--bg-slate)" stroke-width="2" />
+            <path d="M144 41 l-3 3 h6 z" fill="var(--bg-slate)" />
+          </svg>
+          <div class="polaroid-caption">aarti & buddy '12</div>
+        </div>
+
+        <!-- Fade text brutal-card -->
+        <div class="brutal-card tilt-right fade-in-item delay-1">
+          <p>we’ve known each other for way too long.</p>
+          <div class="gap"></div>
+          <p class="muted-small">like… actual childhood long.</p>
+          <div class="gap"></div>
+          <p>back when things were simple.</p>
+          <div class="gap"></div>
+          <p class="muted-small">and some things were just…<br>better left unexplained 😄</p>
+        </div>
+      </div>
+      
+      <div class="scroll-indicator">
+        <svg class="chevron" viewBox="0 0 24 24" width="24" height="24">
+          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" fill="var(--bg-slate)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: That Phase -->
+    <section class="slide" id="slide-3">
+      <div class="content-container text-center">
+        <!-- Interactive slide stacked cards -->
+        <div class="brutal-card tilt-left fade-in-item">
+          <p>then somewhere along the way…</p>
+        </div>
+        <div class="gap"></div>
+        <div class="brutal-card tilt-right fade-in-item delay-1">
+          <p>things changed.</p>
+          <div class="gap" style="height: 0.5rem;"></div>
+          <p class="muted-small">i don’t know when exactly.</p>
+        </div>
+        <div class="gap"></div>
+        <div class="brutal-card tilt-left fade-in-item delay-2">
+          <p>but conversations got longer.<br>time started feeling different.</p>
+        </div>
+        <div class="gap"></div>
+        <div class="brutal-card tilt-right fade-in-item delay-3">
+          <p>and somehow…<br>those moments stayed.</p>
+          <svg class="handdrawn-line" viewBox="0 0 130 10" width="130" height="10" style="margin: 8px auto 0 auto; display: block;">
+            <path d="M5 5 Q32 2 65 5 T125 5" fill="none" stroke="var(--accent-rose)" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+      
+      <div class="scroll-indicator">
+        <svg class="chevron" viewBox="0 0 24 24" width="24" height="24">
+          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" fill="var(--bg-slate)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Seen (Chat Bubbles) -->
+    <section class="slide" id="slide-4">
+      <div class="content-container text-center">
+        <div class="chat-container">
+          <div class="chat-bubble left chat-delay-1">
+            <p>you’re calm.</p>
+          </div>
+          <div class="chat-bubble left chat-delay-2">
+            <p>but not the kind of calm that means nothing’s there.</p>
+          </div>
+          <div class="chat-bubble left chat-delay-3">
+            <p>you feel things.<br>you just don’t always show it.</p>
+          </div>
+          <div class="chat-bubble right chat-delay-4">
+            <p>and yeah…<br>you notice more than people think.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="scroll-indicator">
+        <svg class="chevron" viewBox="0 0 24 24" width="24" height="24">
+          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" fill="var(--bg-slate)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Seeing -->
+    <section class="slide" id="slide-5">
+      <div class="floating-shapes">
+        <!-- Heart SVG -->
+        <svg class="shape heart shape-1" viewBox="0 0 24 24" width="20" height="20">
+          <path d="M12 21.35 l-1.45-1.32 C5.4 15.36 2 12.28 2 8.5 C2 5.42 4.42 3 7.5 3 c1.74 0 3.41 0.81 4.5 2.09 C13.09 3.81 14.76 3 16.5 3 C19.58 3 22 5.42 22 8.5 c0 3.78-3.4 6.86-8.55 11.54 Z" fill="var(--accent-rose)" stroke="var(--bg-slate)" stroke-width="1.8"/>
+        </svg>
+      </div>
+
+      <div class="content-container text-center">
+        <div class="brutal-card tilt-left fade-in-item">
+          <p>i don’t always say things.</p>
+          <div class="gap"></div>
+          <p>but that doesn’t mean i don’t see them.</p>
+          <div class="gap"></div>
+          <p class="italic" style="font-weight: 500; font-family: Georgia, serif;">i do.</p>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        <svg class="chevron" viewBox="0 0 24 24" width="24" height="24">
+          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" fill="var(--bg-slate)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Discovery Climax -->
+    <section class="slide" id="slide-6">
+      <!-- Special Canvas Layer for Confetti Explosion -->
+      <canvas id="confetti-canvas"></canvas>
+
+      <div class="content-container text-center" style="position: relative; z-index: 2;">
+        
+        <!-- Closed envelope state -->
+        <div id="slide-6-initial">
+          <div class="gift-box-trigger fade-in-item">
+            <span class="muted-small" style="font-weight: 500; font-family: monospace;">(tap once)</span>
+            <div class="gap" style="height: 0.5rem;"></div>
+            <svg id="envelope-svg" viewBox="0 0 100 80" width="100" height="80">
+              <rect x="5" y="20" width="90" height="55" rx="6" fill="var(--accent-lavender)" stroke="var(--bg-slate)" stroke-width="2.5" />
+              <path id="envelope-flap" d="M5 20 L50 50 L95 20 Z" fill="#e6e2f3" stroke="var(--bg-slate)" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M5 75 L42 45 M95 75 L58 45" stroke="var(--bg-slate)" stroke-width="2.5" stroke-linecap="round" />
+              <path id="envelope-seal" d="M50 44 c-2.5-3.5-7-3.5-7 0 c0 4 7 8 7 8 s7-4 7-8 c0-3.5-4.5-3.5-7 0 z" fill="var(--accent-rose)" stroke="var(--bg-slate)" stroke-width="1.8" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Open revealed state -->
+        <div id="slide-6-revealed">
+          <div class="brutal-card tilt-right">
+            <p class="reveal-item">i don’t say this often…</p>
+            <div class="gap"></div>
+            <p class="reveal-item delay-1">but yeah…</p>
+            <div class="gap"></div>
+            <!-- Chromatic Aberration Text -->
+            <div class="reveal-item delay-2 dreamy-glitch" id="glitch-target" data-text="you’re… kinda special.">you’re… kinda special.</div>
+          </div>
+        </div>
+
+      </div>
+      
+      <div class="scroll-indicator" id="slide-6-indicator" style="opacity: 0; transition: opacity 0.8s ease;">
+        <svg class="chevron" viewBox="0 0 24 24" width="24" height="24">
+          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" fill="var(--bg-slate)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Celebration -->
+    <section class="slide" id="slide-7">
+      <!-- Star Heart Confetti Shower Canvas -->
+      <canvas id="celebration-canvas"></canvas>
+
+      <div class="content-container text-center" style="position: relative; z-index: 2;">
+        <div class="brutal-card tilt-left">
+          <h1 class="fade-in-item final-title">happy birthday, buddy ❤️</h1>
+          <div class="gap"></div>
+          <p class="fade-in-item delay-1">stay the same.</p>
+          <div class="gap"></div>
+          <p class="fade-in-item delay-2 muted-small">it suits you.</p>
+          <div class="gap"></div>
+          <p class="fade-in-item delay-4">and yeah…</p>
+          <div class="gap" style="height: 0.5rem;"></div>
+          <p class="fade-in-item delay-8 muted-small italic">this was only for you.</p>
+        </div>
+      </div>
+
+      <!-- Barely visible timestamp easter egg -->
+      <div class="timestamp">made on may 30, 2026</div>
+    </section>
+
+  </div>
+
+  <script>
+    /* ----------------------------------------------------
+       WEB AUDIO API - Calming Dreamy Music Box Synth
+       ---------------------------------------------------- */
+    let audioCtx = null;
+    let delayNode = null;
+    let feedbackGain = null;
+    let mainGain = null;
+    let audioInitialized = false;
+
+    // A dreamy pentatonic arpeggio sequence loop
+    const musicNotes = [
+      523.25, // C5
+      659.25, // E5
+      783.99, // G5
+      987.77, // B5
+      1046.50,// C6
+      987.77, // B5
+      783.99, // G5
+      659.25  // E5
+    ];
+    let noteIndex = 0;
+    let arpeggioTimer = null;
+    let currentTempo = 1600; // ms per note
+    let isSlowDownActive = false;
+
+    function initAudio() {
+      if (audioInitialized) return;
+      
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        // Dreamy Delay reverb effect
+        delayNode = audioCtx.createDelay(2.0);
+        delayNode.delayTime.setValueAtTime(0.8, audioCtx.currentTime);
+
+        feedbackGain = audioCtx.createGain();
+        feedbackGain.gain.setValueAtTime(0.45, audioCtx.currentTime);
+
+        mainGain = audioCtx.createGain();
+        mainGain.gain.setValueAtTime(0.0, audioCtx.currentTime);
+
+        // Connections
+        delayNode.connect(feedbackGain);
+        feedbackGain.connect(delayNode);
+        delayNode.connect(mainGain);
+        mainGain.connect(audioCtx.destination);
+
+        // Slow fade in master volume
+        mainGain.gain.linearRampToValueAtTime(0.04, audioCtx.currentTime + 2.0);
+
+        audioInitialized = true;
+        
+        // Start playing our dynamic music box
+        isSlowDownActive = false;
+        currentTempo = 1600;
+        runArpeggio();
+      } catch (err) {
+        console.warn("audio context initialization was blocked or failed", err);
+      }
+    }
+
+    function playMusicBoxNote() {
+      if (!audioCtx || audioCtx.state === 'suspended') return;
+
+      try {
+        const osc = audioCtx.createOscillator();
+        const oscGain = audioCtx.createGain();
+
+        // Music box pluck is a clean sine wave
+        osc.type = 'sine';
+        const noteFreq = musicNotes[noteIndex % musicNotes.length];
+        noteIndex++;
+
+        osc.frequency.setValueAtTime(noteFreq, audioCtx.currentTime);
+
+        // Pluck volume curve (fast attack, long exponential decay)
+        oscGain.gain.setValueAtTime(0.0, audioCtx.currentTime);
+        oscGain.gain.linearRampToValueAtTime(0.015, audioCtx.currentTime + 0.03);
+        oscGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.0);
+
+        osc.connect(oscGain);
+        oscGain.connect(mainGain);
+        oscGain.connect(delayNode); // Feed note into delay loop for space shimmer
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 2.0);
+      } catch (e) {}
+    }
+
+    function runArpeggio() {
+      if (isSlowDownActive) {
+        // Slow down arpeggio spacing continuously
+        currentTempo += 350; 
+        if (currentTempo > 5500) {
+          arpeggioTimer = null;
+          return;
+        }
+      }
+
+      playMusicBoxNote();
+      arpeggioTimer = setTimeout(runArpeggio, currentTempo);
+    }
+
+    function fadeOutAudio() {
+      isSlowDownActive = true; 
+      if (audioInitialized && mainGain && audioCtx) {
+        try {
+          mainGain.gain.cancelScheduledValues(audioCtx.currentTime);
+        } catch (e) {}
+        mainGain.gain.setValueAtTime(mainGain.gain.value, audioCtx.currentTime);
+        mainGain.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime + 8.0);
+      }
+    }
+
+    function fadeInAudio() {
+      isSlowDownActive = false;
+      currentTempo = 1600;
+      
+      if (!arpeggioTimer && audioInitialized) {
+        runArpeggio();
+      }
+
+      if (audioInitialized && mainGain && audioCtx) {
+        try {
+          mainGain.gain.cancelScheduledValues(audioCtx.currentTime);
+        } catch (e) {}
+        mainGain.gain.setValueAtTime(mainGain.gain.value, audioCtx.currentTime);
+        mainGain.gain.linearRampToValueAtTime(0.04, audioCtx.currentTime + 2.5);
+      }
+    }
+
+    /* ----------------------------------------------------
+       TYPEWRITER SYSTEM (Slide 1)
+       ---------------------------------------------------- */
+    const typewriterLines = [
+      { id: 'tw-line-1', text: 'hey aarti.', pause: 500 },
+      { id: 'tw-line-2', text: 'yeah… you. buddy.', pause: 800 },
+      { id: 'tw-line-3', text: 'this isn’t a normal birthday message.', pause: 400 }
+    ];
+    let typewriterStarted = false;
+
+    async function startTypewriter() {
+      const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const btn = document.getElementById('start-btn');
+
+      if (isReduced) {
+        typewriterLines.forEach(line => {
+          document.getElementById(line.id).textContent = line.text;
+        });
+        btn.classList.add('show');
+        return;
+      }
+
+      for (let i = 0; i < typewriterLines.length; i++) {
+        const line = typewriterLines[i];
+        const el = document.getElementById(line.id);
+        el.classList.add('typing');
+
+        for (let char of line.text) {
+          el.textContent += char;
+          await new Promise(r => setTimeout(r, 70));
+        }
+
+        el.classList.remove('typing');
+        if (i < typewriterLines.length - 1) {
+          await new Promise(r => setTimeout(r, line.pause));
+        }
+      }
+
+      btn.classList.add('show');
+    }
+
+    // Start interactive card button click trigger
+    document.getElementById('start-btn').addEventListener('click', () => {
+      initAudio();
+      document.getElementById('slide-2').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /* ----------------------------------------------------
+       SLIDE 6 CONFETTI & ENVELOPE OPEN TRIGGER
+       ---------------------------------------------------- */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confCtx = confettiCanvas.getContext('2d');
+    let activeConfetti = [];
+    let confettiFrameId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = confettiCanvas.offsetWidth;
+      confettiCanvas.height = confettiCanvas.offsetHeight;
+    }
+
+    class ConfettiParticle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.size = Math.random() * 5 + 3.5;
+        // Cute Instagram pastel colors
+        const colors = ['#fca1c1', '#cbd1fc', '#fae39b', '#fffdf9', '#ffe4e1'];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+        
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 2.5;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed - 1.5; 
+        
+        this.gravity = 0.16;
+        this.friction = 0.98;
+        this.opacity = 1;
+        this.rotation = Math.random() * 360;
+        this.rotSpeed = Math.random() * 8 - 4;
+      }
+      
+      update() {
+        this.vx *= this.friction;
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.opacity -= 0.018;
+        this.rotation += this.rotSpeed;
+      }
+      
+      draw() {
+        confCtx.save();
+        confCtx.translate(this.x, this.y);
+        confCtx.rotate(this.rotation * Math.PI / 180);
+        confCtx.fillStyle = this.color;
+        confCtx.globalAlpha = this.opacity;
+        confCtx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+        confCtx.restore();
+      }
+    }
+
+    function launchConfetti(x, y) {
+      resizeConfettiCanvas();
+      activeConfetti = [];
+      for (let i = 0; i < 55; i++) {
+        activeConfetti.push(new ConfettiParticle(x, y));
+      }
+      if (confettiFrameId) cancelAnimationFrame(confettiFrameId);
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      confCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      activeConfetti = activeConfetti.filter(p => p.opacity > 0);
+      for (let p of activeConfetti) {
+        p.update();
+        p.draw();
+      }
+      if (activeConfetti.length > 0) {
+        confettiFrameId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiFrameId = null;
+      }
+    }
+
+    const envelopeTrigger = document.querySelector('.gift-box-trigger');
+    envelopeTrigger.addEventListener('click', (e) => {
+      // Haptic feedback
+      try {
+        if ('vibrate' in navigator) {
+          navigator.vibrate([40, 60, 40]);
+        }
+      } catch (err) {}
+
+      // Morph Envelope SVG Flap
+      const flap = document.getElementById('envelope-flap');
+      const seal = document.getElementById('envelope-seal');
+      const svg = document.getElementById('envelope-svg');
+      
+      svg.style.transform = 'scale(0.85) translateY(5px)';
+      if (flap) {
+        flap.setAttribute('d', 'M5 20 L50 2 L95 20 Z');
+        flap.setAttribute('fill', '#fca1c1');
+      }
+      if (seal) {
+        seal.style.transform = 'scale(0) rotate(45deg)';
+      }
+
+      // Compute coordinate anchor inside canvas relative to viewport click
+      const rect = svg.getBoundingClientRect();
+      const canvasRect = confettiCanvas.getBoundingClientRect();
+      const launchX = rect.left + rect.width / 2 - canvasRect.left;
+      const launchY = rect.top + rect.height / 3 - canvasRect.top;
+
+      // Explode Confetti!
+      launchConfetti(launchX, launchY);
+
+      // Transition to unfolded card text
+      setTimeout(() => {
+        const initial = document.getElementById('slide-6-initial');
+        const revealed = document.getElementById('slide-6-revealed');
+        const indicator = document.getElementById('slide-6-indicator');
+
+        initial.style.opacity = '0';
+        initial.style.pointerEvents = 'none';
+
+        setTimeout(() => {
+          initial.style.display = 'none';
+          revealed.style.display = 'flex';
+          
+          void revealed.offsetWidth;
+          revealed.classList.add('visible-revealed');
+          revealed.style.opacity = '1';
+          revealed.style.transform = 'translateY(0) scale(1)';
+          
+          if (indicator) indicator.style.opacity = '0.8';
+          
+          // Trigger the chromatic shadow trail effect
+          triggerGlitch();
+        }, 400);
+      }, 450);
+    });
+
+    /* ----------------------------------------------------
+       SLIDE 6 CHROMATIC ABERRATION ACTION
+       ---------------------------------------------------- */
+    let glitchTimeout1 = null;
+    let glitchTimeout2 = null;
+
+    function triggerGlitch() {
+      const target = document.getElementById('glitch-target');
+      resetGlitch();
+
+      glitchTimeout1 = setTimeout(() => {
+        target.classList.add('glitching');
+
+        glitchTimeout2 = setTimeout(() => {
+          target.classList.remove('glitching');
+          target.classList.add('glitch-final');
+        }, 1200);
+
+      }, 1500);
+    }
+
+    function resetGlitch() {
+      if (glitchTimeout1) clearTimeout(glitchTimeout1);
+      if (glitchTimeout2) clearTimeout(glitchTimeout2);
+      
+      const target = document.getElementById('glitch-target');
+      target.classList.remove('glitching');
+      target.classList.remove('glitch-final');
+    }
+
+    /* ----------------------------------------------------
+       SLIDE 7 CELEBRATION SHOWER PARTICLE SYSTEM
+       ---------------------------------------------------- */
+    const celCanvas = document.getElementById('celebration-canvas');
+    const celCtx = celCanvas.getContext('2d');
+    let celParticles = [];
+    const celMax = 55;
+    let celAnimFrame = null;
+
+    function resizeCelebrationCanvas() {
+      celCanvas.width = celCanvas.offsetWidth;
+      celCanvas.height = celCanvas.offsetHeight;
+    }
+
+    class CelebrationParticle {
+      constructor() {
+        this.reset();
+        this.y = Math.random() * celCanvas.height;
+      }
+
+      reset() {
+        this.x = Math.random() * celCanvas.width;
+        this.y = -Math.random() * 20 - 5;
+        this.size = Math.random() * 4.5 + 2.2;
+        
+        // Pastel colors pink, gold, lavender
+        const colors = ['#fca1c1', '#fae39b', '#cbd1fc'];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+        
+        this.shapeType = Math.random() > 0.45 ? 'circle' : 'star';
+        this.speedY = Math.random() * 0.5 + 0.35; 
+        this.swaySpeed = Math.random() * 0.015 + 0.006;
+        this.swayRange = Math.random() * 0.5 + 0.25;
+        this.swayOffset = Math.random() * 100;
+        this.opacity = Math.random() * 0.25 + 0.35; 
+      }
+
+      update() {
+        this.y += this.speedY;
+        this.x += Math.sin(this.y * this.swaySpeed + this.swayOffset) * this.swayRange;
+        
+        if (this.y > celCanvas.height + 10) {
+          this.reset();
+        }
+      }
+
+      draw() {
+        celCtx.save();
+        celCtx.globalAlpha = this.opacity;
+        celCtx.fillStyle = this.color;
+        
+        if (this.shapeType === 'circle') {
+          celCtx.beginPath();
+          celCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          celCtx.fill();
+        } else {
+          // Draw cute little stars
+          celCtx.beginPath();
+          const spikes = 5;
+          const outerRadius = this.size * 1.3;
+          const innerRadius = this.size * 0.5;
+          let rot = Math.PI / 2 * 3;
+          let cx = this.x;
+          let cy = this.y;
+          let x = cx;
+          let y = cy;
+          let step = Math.PI / spikes;
+
+          celCtx.moveTo(cx, cy - outerRadius)
+          for (let i = 0; i < spikes; i++) {
+            x = cx + Math.cos(rot) * outerRadius;
+            y = cy + Math.sin(rot) * outerRadius;
+            celCtx.lineTo(x, y)
+            rot += step
+
+            x = cx + Math.cos(rot) * innerRadius;
+            y = cy + Math.sin(rot) * innerRadius;
+            celCtx.lineTo(x, y)
+            rot += step
+          }
+          celCtx.lineTo(cx, cy - outerRadius)
+          celCtx.closePath();
+          celCtx.fill();
+        }
+        celCtx.restore();
+      }
+    }
+
+    function initCelebration() {
+      celParticles = [];
+      for (let i = 0; i < celMax; i++) {
+        celParticles.push(new CelebrationParticle());
+      }
+    }
+
+    function celebrationLoop() {
+      celCtx.clearRect(0, 0, celCanvas.width, celCanvas.height);
+      for (let p of celParticles) {
+        p.update();
+        p.draw();
+      }
+      celAnimFrame = requestAnimationFrame(celebrationLoop);
+    }
+
+    function startCelebration() {
+      const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (isReduced) return;
+
+      resizeCelebrationCanvas();
+      initCelebration();
+      if (celAnimFrame) cancelAnimationFrame(celAnimFrame);
+      celebrationLoop();
+    }
+
+    function stopCelebration() {
+      if (celAnimFrame) {
+        cancelAnimationFrame(celAnimFrame);
+        celAnimFrame = null;
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (celAnimFrame && celCanvas.offsetWidth > 0) {
+        resizeCelebrationCanvas();
+      }
+    });
+
+    /* ----------------------------------------------------
+       DYNAMIC CONTINUOUS PROGRESS BAR
+       ---------------------------------------------------- */
+    const container = document.querySelector('.scroll-container');
+    container.addEventListener('scroll', () => {
+      const maxScroll = container.scrollHeight - container.clientHeight;
+      if (maxScroll > 0) {
+        const scrollPercent = (container.scrollTop / maxScroll) * 100;
+        document.getElementById('progress-bar').style.width = `${scrollPercent}%`;
+      }
+    });
+
+    /* ----------------------------------------------------
+       INTERSECTION OBSERVER - Active Slide Controller
+       ---------------------------------------------------- */
+    const slideObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const slideId = entry.target.id;
+        
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+
+          if (slideId === 'slide-1') {
+            if (!typewriterStarted) {
+              typewriterStarted = true;
+              setTimeout(startTypewriter, 300);
+            }
+          } else if (slideId === 'slide-6') {
+            const revealed = document.getElementById('slide-6-revealed');
+            if (revealed && revealed.style.display === 'flex') {
+              triggerGlitch();
+            }
+          } else if (slideId === 'slide-7') {
+            startCelebration();
+            fadeOutAudio(); 
+          }
+        } else {
+          entry.target.classList.remove('visible');
+
+          if (slideId === 'slide-6') {
+            resetGlitch();
+          } else if (slideId === 'slide-7') {
+            stopCelebration();
+            fadeInAudio(); 
+          }
+        }
+      });
+    }, {
+      root: null,
+      threshold: 0.6 
+    });
+
+    document.querySelectorAll('.slide').forEach(slide => {
+      slideObserver.observe(slide);
+    });
+  </script>
+</body>
+</html>
